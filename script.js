@@ -5,7 +5,7 @@ const COOKIES_DATA = [
     bgTitle: "Cookie Kiss",
     priceDzd: 450,
     badge: "Warm & Gooey",
-    emoji: "🍓 ",
+    emoji: "🍓",
     desc: "Soft-baked golden cookie loaded with sweet strawberry chunks, white chocolate chips, and a jammy berry center.",
     colors: {
       bgMain: "#f7dbe3",
@@ -23,9 +23,9 @@ const COOKIES_DATA = [
     id: "dark-cocoa-chunk",
     name: "Dark Cocoa Chunk",
     bgTitle: "Choco Melt",
-    priceDzd:300,
+    priceDzd: 300,
     badge: "70% Belgian Cocoa",
-    emoji: "🍫 ",
+    emoji: "🍫",
     desc: "Rich double-chocolate cookie packed with melted dark cocoa chunks and a silky fudge swirl.",
     colors: {
       bgMain: "#ead8cf",
@@ -45,7 +45,7 @@ const COOKIES_DATA = [
     bgTitle: "Green Crumb",
     priceDzd: 600,
     badge: "Roasted Pistachio",
-    emoji: "🌱 ",
+    emoji: "🌱",
     desc: "Tender buttery cookie filled with smooth roasted pistachio cream and crunchy green nut bits.",
     colors: {
       bgMain: "#e2eedb",
@@ -65,7 +65,7 @@ const COOKIES_DATA = [
     bgTitle: "Golden Bite",
     priceDzd: 480,
     badge: "Salted Caramel",
-    emoji: "🍯 ",
+    emoji: "🍯",
     desc: "Crisp-edged brown sugar cookie drizzled with golden caramel and a touch of wildflower honey.",
     colors: {
       bgMain: "#f8ebd2",
@@ -85,7 +85,7 @@ const COOKIES_DATA = [
     bgTitle: "Party Pop",
     priceDzd: 420,
     badge: "Madagascar Vanilla",
-    emoji: "🍦 ",
+    emoji: "🍦",
     desc: "Chewy vanilla bean sugar cookie coated in pastel frosting and festive rainbow sprinkles.",
     colors: {
       bgMain: "#e6ebfc",
@@ -135,6 +135,27 @@ const navLinks = document.getElementById("navLinks");
 const contactForm = document.getElementById("contactForm");
 const formFeedback = document.getElementById("formFeedback");
 
+const orbitEmojisEl = document.getElementById("orbitEmojis");
+
+const FLAVOR_ORBIT_SETS = {
+  "strawberry-rouge": ["🍓", "✨", "🍪", "💖", "🍒", "✨"],
+  "dark-cocoa-chunk": ["🍫", "🍪", "✨", "🤎", "🍩", "✨"],
+  "pistachio-cream": ["🟢", "🍪", "✨", "🌿", "🥜", "✨"],
+  "caramel-honey": ["🍯", "🍪", "✨", "💛", "🍮", "✨"],
+  "vanilla-sprinkle": ["🧁", "🍪", "✨", "🎉", "🌈", "✨"]
+};
+
+const ORBIT_POSITIONS = [
+  { top: "4%", left: "14%", delay: "0s" },
+  { top: "6%", right: "14%", delay: "0.2s" },
+  { top: "42%", left: "1%", delay: "0.4s" },
+  { top: "46%", right: "1%", delay: "0.6s" },
+  { bottom: "5%", left: "16%", delay: "0.8s" },
+  { bottom: "6%", right: "16%", delay: "1s" }
+];
+
+const WHATSAPP_NUMBER = "213550000000";
+
 function formatDzd(amount) {
   return `${amount.toLocaleString("fr-DZ")} د.ج`;
 }
@@ -161,6 +182,23 @@ function applyTheme(cookie) {
   root.style.setProperty("--mini-bg", c.miniBg);
 }
 
+function renderOrbitEmojis(cookie) {
+  if (!orbitEmojisEl) return;
+  const icons = FLAVOR_ORBIT_SETS[cookie.id] || ["🍪", "✨", "💖", "🍪", "✨", "💖"];
+
+  orbitEmojisEl.innerHTML = ORBIT_POSITIONS.map((pos, idx) => {
+    const styleParts = [
+      pos.top ? `top:${pos.top};` : "",
+      pos.bottom ? `bottom:${pos.bottom};` : "",
+      pos.left ? `left:${pos.left};` : "",
+      pos.right ? `right:${pos.right};` : "",
+      `animation-delay:${pos.delay};`
+    ].join("");
+
+    return `<span class="orbit-item spawn" style="${styleParts}">${icons[idx % icons.length]}</span>`;
+  }).join("");
+}
+
 function selectFlavor(index) {
   activeCookieIndex = index;
   const cookie = COOKIES_DATA[index];
@@ -181,6 +219,8 @@ function selectFlavor(index) {
     card.classList.toggle("active", i === index);
     card.setAttribute("aria-selected", String(i === index));
   });
+
+  renderOrbitEmojis(cookie);
 }
 
 function renderFlavorStrip() {
@@ -326,102 +366,6 @@ function closeCart() {
   cartBackdrop.classList.remove("open");
 }
 
-buyNowBtn.addEventListener("click", () => {
-  addToCart(COOKIES_DATA[activeCookieIndex].id, true);
-});
-
-quickAddBtn.addEventListener("click", () => {
-  addToCart(COOKIES_DATA[activeCookieIndex].id, false);
-});
-
-openCartBtn.addEventListener("click", openCart);
-closeCartBtn.addEventListener("click", closeCart);
-cartBackdrop.addEventListener("click", closeCart);
-
-checkoutBtn.addEventListener("click", () => {
-  if (cart.length === 0) {
-    checkoutMsg.style.color = "#b91c1c";
-    checkoutMsg.textContent = "Add at least one cookie first.";
-    return;
-  }
-  const total = cart.reduce((sum, item) => sum + item.priceDzd * item.qty, 0);
-  checkoutMsg.style.color = "#15803d";
-  checkoutMsg.textContent = `Order recorded (${formatDzd(total)}). Thank you!`;
-  cart = [];
-  updateCartUI();
-});
-
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-});
-
-navLinks.querySelectorAll(".nav-link").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    navLinks.querySelectorAll(".nav-link").forEach((l) => l.classList.remove("active"));
-    link.classList.add("active");
-  });
-});
-
-contactForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("clientName").value.trim();
-  const note = document.getElementById("clientNote").value.trim();
-  if (!name || !note) return;
-
-  formFeedback.textContent = `Thanks ${name}! Your request (${note}) has been noted.`;
-  contactForm.reset();
-});
-
-renderFlavorStrip();
-renderShopGrid();
-updateCartUI();
-selectFlavor(0);
-const orbitEmojisEl = document.getElementById("orbitEmojis");
-
-const FLAVOR_ORBIT_SETS = {
-  "strawberry-rouge": ["🍓", "✨", "🍪", "💖", "🍒", "✨"],
-  "dark-cocoa-chunk": ["🍫", "🍪", "✨", "🤎", "🍩", "✨"],
-  "pistachio-cream": ["🟢", "🍪", "✨", "🌿", "🥜", "✨"],
-  "caramel-honey": ["🍯", "🍪", "✨", "💛", "🍮", "✨"],
-  "vanilla-sprinkle": ["🧁", "🍪", "✨", "🎉", "🌈", "✨"]
-};
-
-const ORBIT_POSITIONS = [
-  { top: "4%", left: "14%", delay: "0s" },
-  { top: "6%", right: "14%", delay: "0.2s" },
-  { top: "42%", left: "1%", delay: "0.4s" },
-  { top: "46%", right: "1%", delay: "0.6s" },
-  { bottom: "5%", left: "16%", delay: "0.8s" },
-  { bottom: "6%", right: "16%", delay: "1s" }
-];
-
-function renderOrbitEmojis(cookie) {
-  if (!orbitEmojisEl) return;
-  const icons = FLAVOR_ORBIT_SETS[cookie.id] || ["🍪", "✨", "💖", "🍪", "✨", "💖"];
-
-  orbitEmojisEl.innerHTML = ORBIT_POSITIONS.map((pos, idx) => {
-    const styleParts = [
-      pos.top ? `top:${pos.top};` : "",
-      pos.bottom ? `bottom:${pos.bottom};` : "",
-      pos.left ? `left:${pos.left};` : "",
-      pos.right ? `right:${pos.right};` : "",
-      `animation-delay:${pos.delay};`
-    ].join("");
-
-    return `<span class="orbit-item spawn" style="${styleParts}">${icons[idx % icons.length]}</span>`;
-  }).join("");
-}
-
-const _oldSelectFlavor = selectFlavor;
-selectFlavor = function (index) {
-  _oldSelectFlavor(index);
-  renderOrbitEmojis(COOKIES_DATA[index]);
-};
-
-renderOrbitEmojis(COOKIES_DATA[activeCookieIndex]);
-const WHATSAPP_NUMBER = "213550000000"; // بدّليه برقمك الحقيقي على واتساب (مثال: 213661234567)
-
 function buildOrderMessage(clientName = "", customNote = "") {
   const lines = ["🍪 *New Cookie Order — miu*"];
 
@@ -452,7 +396,18 @@ function sendToWhatsApp(messageText) {
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
-// ربط زر Confirm Order داخل السلة بإرسال الطلب مباشرة إلى واتساب
+buyNowBtn.addEventListener("click", () => {
+  addToCart(COOKIES_DATA[activeCookieIndex].id, true);
+});
+
+quickAddBtn.addEventListener("click", () => {
+  addToCart(COOKIES_DATA[activeCookieIndex].id, false);
+});
+
+openCartBtn.addEventListener("click", openCart);
+closeCartBtn.addEventListener("click", closeCart);
+cartBackdrop.addEventListener("click", closeCart);
+
 checkoutBtn.addEventListener("click", () => {
   if (cart.length === 0) {
     checkoutMsg.style.color = "#b91c1c";
@@ -469,5 +424,31 @@ checkoutBtn.addEventListener("click", () => {
   sendToWhatsApp(msg);
   cart = [];
   updateCartUI();
-}, true);
+});
 
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll(".nav-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    navLinks.querySelectorAll(".nav-link").forEach((l) => l.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+
+contactForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("clientName").value.trim();
+  const note = document.getElementById("clientNote").value.trim();
+  if (!name || !note) return;
+
+  formFeedback.textContent = `Thanks ${name}! Your request (${note}) has been noted.`;
+  contactForm.reset();
+});
+
+renderFlavorStrip();
+renderShopGrid();
+updateCartUI();
+selectFlavor(0);
