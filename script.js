@@ -138,11 +138,11 @@ const formFeedback = document.getElementById("formFeedback");
 const orbitEmojisEl = document.getElementById("orbitEmojis");
 
 const FLAVOR_ORBIT_SETS = {
-  "strawberry-rouge": ["🍓", "✨", "🍪", "💖", "🍒", "✨"],
-  "dark-cocoa-chunk": ["🍫", "🍪", "✨", "🤎", "🍩", "✨"],
-  "pistachio-cream": ["🟢", "🍪", "✨", "🌿", "🥜", "✨"],
-  "caramel-honey": ["🍯", "🍪", "✨", "💛", "🍮", "✨"],
-  "vanilla-sprinkle": ["🧁", "🍪", "✨", "🎉", "🌈", "✨"]
+  "strawberry-rouge": ["🍓", "🦄", "🍪", "🌷", "🍒", "🥀"],
+  "dark-cocoa-chunk": ["🍫", "🍪", "🧸", "🍩", "🧋"],
+  "pistachio-cream": ["🍀", "🍪", "✨", "🥜", "✨"],
+  "caramel-honey": ["🍯", "🍪", "✨", "🌼", "🍮"],
+  "vanilla-sprinkle": ["🍰", "🍪", "✨", "🦢", "🥛"]
 };
 
 const ORBIT_POSITIONS = [
