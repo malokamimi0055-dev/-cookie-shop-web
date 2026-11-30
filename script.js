@@ -184,7 +184,7 @@ function applyTheme(cookie) {
 
 function renderOrbitEmojis(cookie) {
   if (!orbitEmojisEl) return;
-  const icons = FLAVOR_ORBIT_SETS[cookie.id] || ["🍪", "✨", "💖", "🍪", "✨", "💖"];
+  const icons = FLAVOR_ORBIT_SETS[cookie.id] || ["🍪", "✨", "🍪", "✨"];
 
   orbitEmojisEl.innerHTML = ORBIT_POSITIONS.map((pos, idx) => {
     const styleParts = [
